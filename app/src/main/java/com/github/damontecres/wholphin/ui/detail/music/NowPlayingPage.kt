@@ -57,6 +57,7 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.github.damontecres.wholphin.R
 import com.github.damontecres.wholphin.data.model.AudioItem
+import com.github.damontecres.wholphin.homeflix.KaraokeLyrics
 import com.github.damontecres.wholphin.preferences.AppPreferences
 import com.github.damontecres.wholphin.preferences.BackdropStyle
 import com.github.damontecres.wholphin.preferences.UserPreferences
@@ -292,7 +293,8 @@ fun NowPlayingPage(
                             .padding(horizontal = 32.dp, vertical = 100.dp)
                             .fillMaxHeight(),
                 ) {
-                    LyricsContent(
+                    KaraokeLyrics(
+                        player = player,
                         lyrics = state.lyrics,
                         currentLyricPosition = state.currentLyricIndex,
                         lyricsHaveFocus = lyricsFocused != null,

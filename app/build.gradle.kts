@@ -164,6 +164,15 @@ configure<ApplicationExtension> {
             setFeatureFlag(featureUpdate, false)
             setFeatureFlag(featureDiscover, false)
         }
+        // HomeFlix: separate application ID so it can be installed next to the original app.
+        // Updates are disabled because the updater would install the original app instead.
+        create("homeflix") {
+            dimension = "version"
+            applicationId = "fr.homeflix.tv"
+            manifestPlaceholders += mapOf(featureLeanback to false)
+            setFeatureFlag(featureUpdate, false)
+            setFeatureFlag(featureDiscover, false)
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
