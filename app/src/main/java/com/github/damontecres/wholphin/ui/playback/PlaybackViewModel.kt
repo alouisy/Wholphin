@@ -37,6 +37,7 @@ import com.github.damontecres.wholphin.data.model.Playlist
 import com.github.damontecres.wholphin.data.model.PlaylistItem
 import com.github.damontecres.wholphin.data.model.SeriesTrackChoiceType
 import com.github.damontecres.wholphin.data.model.TrackIndex
+import com.github.damontecres.wholphin.homeflix.isOnlyReachableByServer
 import com.github.damontecres.wholphin.mpv.MpvPlayer
 import com.github.damontecres.wholphin.preferences.AppPreference
 import com.github.damontecres.wholphin.preferences.PlayerBackend
@@ -710,7 +711,7 @@ class PlaybackViewModel
                 source?.let { source ->
                     val mediaUrl =
                         if (source.supportsDirectPlay) {
-                            if (source.isRemote && source.path.isNotNullOrBlank()) {
+                            if (source.isRemote && source.path.isNotNullOrBlank() && !source.isOnlyReachableByServer) {
                                 Timber.i("Playback is remote for source: %s", source.id)
                                 source.path
                             } else {

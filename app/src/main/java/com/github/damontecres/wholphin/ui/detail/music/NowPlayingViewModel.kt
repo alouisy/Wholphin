@@ -12,6 +12,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import com.github.damontecres.wholphin.data.model.AudioItem
+import com.github.damontecres.wholphin.homeflix.HomeFlixApi
 import com.github.damontecres.wholphin.preferences.AppPreference
 import com.github.damontecres.wholphin.preferences.AppPreferences
 import com.github.damontecres.wholphin.preferences.updateMusicPreferences
@@ -69,6 +70,7 @@ class NowPlayingViewModel
         @param:ApplicationContext private val context: Context,
         private val api: ApiClient,
         private val musicService: MusicService,
+        private val homeFlixApi: HomeFlixApi,
         private val backdropService: BackdropService,
         private val imageUrlService: ImageUrlService,
         private val preferencesDataStore: DataStore<AppPreferences>,
@@ -144,7 +146,7 @@ class NowPlayingViewModel
         private fun listenForLyrics() {
             viewModelScope.launchDefault {
                 state.map { it.currentMediaItem }.distinctUntilChanged().collectLatest { audio ->
-                    if (audio != null && audio.hasLyrics) {
+                    if (audio != null) {
                         val lyrics = fetchAndUpdateLyrics(audio)
                         Timber.d("Got lyrics for %s: %s", audio.id, lyrics != null)
                         while (lyrics != null && isActive) {
@@ -199,7 +201,7 @@ class NowPlayingViewModel
                         }
                     }
                 } else {
-                    null
+                    lyricCache.getOrPut(audio.id) { homeFlixApi.findLyrics(audio.id) }
                 }
             }
 

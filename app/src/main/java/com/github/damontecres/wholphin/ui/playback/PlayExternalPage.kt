@@ -26,6 +26,7 @@ import com.github.damontecres.wholphin.data.ServerRepository
 import com.github.damontecres.wholphin.data.model.BaseItem
 import com.github.damontecres.wholphin.data.model.PlaylistItem
 import com.github.damontecres.wholphin.data.model.SeriesTrackChoiceType
+import com.github.damontecres.wholphin.homeflix.isOnlyReachableByServer
 import com.github.damontecres.wholphin.preferences.UserPreferences
 import com.github.damontecres.wholphin.services.NavigationManager
 import com.github.damontecres.wholphin.services.PlaylistCreationResult
@@ -199,7 +200,7 @@ class PlayExternalViewModel
                         }
 
                     val uri =
-                        if (mediaSource.isRemote && mediaSource.path.isNotNullOrBlank()) {
+                        if (mediaSource.isRemote && mediaSource.path.isNotNullOrBlank() && !mediaSource.isOnlyReachableByServer) {
                             Timber.i("Playback is remote for source: %s", mediaSource.id)
                             mediaSource.path!!
                         } else {
