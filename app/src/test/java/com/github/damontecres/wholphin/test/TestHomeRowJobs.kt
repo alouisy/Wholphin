@@ -88,6 +88,7 @@ class TestHomeRowJobs {
                 userPreferencesService = preferences,
                 mediaManagementService = mockk(),
                 latestNextUpService = mockk(),
+                homeFlixApi = mockk { coEvery { getLinkItems() } returns emptyList() },
                 api = mockk(),
                 musicService = mockk(),
             )

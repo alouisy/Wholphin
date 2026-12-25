@@ -218,10 +218,7 @@ fun DestinationContent(
                     )
                 }
 
-                BaseItemKind.CHANNEL,
-                BaseItemKind.CHANNEL_FOLDER_ITEM,
-                BaseItemKind.FOLDER,
-                -> {
+                BaseItemKind.FOLDER -> {
                     LaunchedEffect(Unit) { onClearBackdrop.invoke() }
                     CollectionFolder(
                         preferences = preferences,

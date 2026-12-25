@@ -7,6 +7,8 @@ import com.github.damontecres.wholphin.data.ServerRepository
 import com.github.damontecres.wholphin.data.model.BaseItem
 import com.github.damontecres.wholphin.data.model.HomeRowConfig
 import com.github.damontecres.wholphin.data.model.ServerUserConfig
+import com.github.damontecres.wholphin.homeflix.HomeFlixApi
+import com.github.damontecres.wholphin.homeflix.withLinksRow
 import com.github.damontecres.wholphin.preferences.AppPreferences
 import com.github.damontecres.wholphin.services.BackdropService
 import com.github.damontecres.wholphin.services.DatePlayedService
@@ -76,6 +78,7 @@ class HomeViewModel
         private val userPreferencesService: UserPreferencesService,
         private val mediaManagementService: MediaManagementService,
         private val latestNextUpService: LatestNextUpService,
+        private val homeFlixApi: HomeFlixApi,
     ) : ViewModel() {
         private val _state = MutableStateFlow(HomeState.EMPTY)
         val state: StateFlow<HomeState> = _state
@@ -278,6 +281,8 @@ class HomeViewModel
                         }
                     }
                 }
+                val links = homeFlixApi.getLinkItems()
+                _state.update { it.copy(homeRows = it.homeRows.withLinksRow(settings.rows.size, links)) }
                 Timber.d("Home page load complete")
             } catch (ex: CancellationException) {
                 throw ex
